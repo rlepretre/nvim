@@ -43,6 +43,9 @@ vim.o.scrolloff = 10
 -- instead raise a dialog asking if you wish to save the current file(s)
 vim.o.confirm = true
 
+-- Set to true if you have a Nerd Font installed and selected in the terminal
+vim.g.have_nerd_font = false
+
 
 -- [[ Keybinds ]]
 -- Remove search highlighting on escape
@@ -79,5 +82,25 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
--- Invoke lazy.nvim plugin manager
-require("config.lazy")
+-- [[ Plugin Management via vim.pack ]]
+local gh = function(x) return 'https://github.com/' .. x end
+
+vim.pack.add({
+  gh('folke/todo-comments.nvim'),
+  gh('NMAC427/guess-indent.nvim'),
+  gh('lewis6991/gitsigns.nvim'),
+  gh('folke/which-key.nvim'),
+  gh('folke/snacks.nvim'),
+  gh('j-hui/fidget.nvim'),
+  gh('neovim/nvim-lspconfig'),
+  gh('mason-org/mason.nvim'),
+  gh('mason-org/mason-lspconfig.nvim'),
+  gh('WhoIsSethDaniel/mason-tool-installer.nvim'),
+})
+
+-- [[ Plugin Configuration ]]
+require('plugins.simple')
+require('plugins.gitsigns')
+require('plugins.which-key')
+require('plugins.snacks')
+require('plugins.lsp')
